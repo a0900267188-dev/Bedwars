@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>起床战争教程大纲</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161e;
+  --bg3: #1a1e28;
+  --border: #252a38;
+  --fire: #ff5e1a;
+  --fire2: #ff8c42;
+  --gold: #ffd04a;
+  --diamond: #42d0e8;
+  --emerald: #34c97a;
+  --red: #ff3b3b;
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --sidebar-w: 260px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans SC', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Pixel noise header ── */
+.site-header {
+  background: var(--bg2);
+  border-bottom: 2px solid var(--fire);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.site-logo {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--fire);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.site-logo span { color: var(--gold); }
+
+.header-badge {
+  background: var(--fire);
+  color: white;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.header-right {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Layout ── */
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-y: auto;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+}
+
+.sidebar-section-label {
+  padding: 1rem 1rem 0.4rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+  font-size: 0.82rem;
+  color: #9da8be;
+  line-height: 1.3;
+}
+
+.nav-item:hover {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: #1e2333;
+  border-left-color: var(--fire);
+  color: var(--text);
+}
+
+.nav-item .nav-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--fire);
+  min-width: 22px;
+  opacity: 0.7;
+}
+
+.nav-item.active .nav-num { opacity: 1; }
+
+.nav-item .nav-icon { font-size: 1rem; min-width: 20px; text-align: center; }
+
+/* ── Main content ── */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 2.5rem;
+  max-width: 860px;
+}
+
+/* ── Part header ── */
+.part-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.part-num-badge {
+  background: var(--fire);
+  color: white;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.part-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.part-presenter {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.part-presenter::before {
+  content: '👤';
+  font-size: 0.8rem;
+}
+
+/* ── Topic blocks ── */
+.topic-block {
+  margin-bottom: 1.5rem;
+}
+
+.topic-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fire2);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.topic-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 1em;
+  background: var(--fire);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.subtopic-group {
+  margin-bottom: 1rem;
+}
+
+.subtopic-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--diamond);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.item-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.item-list li {
+  font-size: 0.85rem;
+  color: #9da8be;
+  padding: 0.4rem 0.7rem;
+  background: var(--bg3);
+  border-radius: 3px;
+  border-left: 2px solid var(--border);
+  line-height: 1.5;
+  transition: border-color 0.1s, color 0.1s;
+}
+
+.item-list li:hover {
+  border-left-color: var(--fire2);
+  color: var(--text);
+}
+
+/* nested list */
+.item-list li.has-children {
+  border-left-color: var(--gold);
+}
+
+.sub-items {
+  margin-top: 0.4rem;
+  padding-left: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-left: 1px solid var(--border);
+}
+
+.sub-items span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: block;
+  padding: 0.2rem 0;
+}
+
+/* ── Item cards for tools (part 7) ── */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.tool-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+.tool-card:hover {
+  border-color: var(--fire);
+  transform: translateY(-1px);
+}
+
+.tool-card.expanded {
+  border-color: var(--fire2);
+  grid-column: 1 / -1;
+}
+
+.tool-card-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tool-card-icon { font-size: 1.1rem; }
+
+.tool-card-count {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.tool-card-skills {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tool-card-skills span {
+  font-size: 0.75rem;
+  color: #8a95b0;
+  padding: 0.15rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.tool-card-skills .sub-skill {
+  padding-left: 1rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+/* ── Combat scenes (part 12) ── */
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.scene-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.2rem;
+}
+
+.scene-card.flat { border-top: 2px solid var(--emerald); }
+.scene-card.bridge { border-top: 2px solid var(--fire); }
+.scene-card.void { border-top: 2px solid var(--diamond); }
+
+.scene-name {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.scene-card.flat .scene-name { color: var(--emerald); }
+.scene-card.bridge .scene-name { color: var(--fire2); }
+.scene-card.void .scene-name { color: var(--diamond); }
+
+.scene-items {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ── Progress indicator ── */
+.progress-bar {
+  height: 2px;
+  background: var(--border);
+  margin-bottom: 1.5rem;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--fire), var(--gold));
+  border-radius: 1px;
+  transition: width 0.3s;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 1.2rem; }
+  .scene-grid { grid-template-columns: 1fr; }
+  .tool-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-logo">⚔ <span>起床战争</span> · 教程大纲</div>
+  <div class="header-badge">Tutorial</div>
+  <div class="header-right">共 12 部分</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+const PARTS = [
+  {
+    id: 1, icon: '⚔️', title: '对刀教学', presenter: 'Starry小徐',
+    topics: [
+      {
+        name: '基础PVP',
+        items: [
+          { text: 'PVP基础设置' },
+          { text: '影响输赢的两个主要因素：KB 和暴击' },
+          { text: '瞄准、CPS 的作用和点击方式、鼠标推荐' },
+          { text: 'Wtap、ADtap 和 Stap' },
+          { text: '卡暴击和疾跑重置、跳跃重置' }
+        ]
+      },
+      {
+        name: '鱼竿PVP',
+        items: [
+          { text: '鱼竿的作用：获得瞄准优势、KB 优势、伤害优势' },
+          { text: '如何躲鱼竿' },
+          { text: '甩鱼竿的方式与键位：全收杆、半收杆、秒切' },
+          { text: '鱼竿的精准度和对甩鱼竿速度的控制' },
+          { text: '鱼竿衔接刀起控与接刀时常见的 3 种情况' },
+          { text: '鱼竿接跳劈' }
+        ]
+      },
+      {
+        name: '方块PVP',
+        items: [
+          { text: '方块 PVP 进阶技巧（Theworst 主讲）' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 2, icon: '⚙️', title: '基础设置与经验包开法', presenter: '方十十',
+    topics: [
+      {
+        name: '设置配置',
+        items: [
+          { text: '客户端设置' },
+          { text: '选项设置' },
+          { text: '物品栏设置' },
+          { text: '经验包开法' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 3, icon: '🏗️', title: '搭路', presenter: '七彩阳光np主',
+    topics: [
+      {
+        name: '搭路技巧',
+        items: [
+          { text: '蹲起搭（标准搭路方式）' },
+          { text: '放神（自动搭路）' },
+          { text: '神桥（高速平行搭路）' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 4, icon: '🛡️', title: '守家位', presenter: '白羊only',
+    topics: [
+      {
+        name: '守家策略',
+        items: [
+          { text: '曜日守、山海守等围家教学' },
+          { text: '如何防隐身（隐身粒子材质包）' },
+          { text: '守家位意识、发育思路' },
+          { text: '实战案例分析' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5, icon: '💣', title: '拆家位', presenter: '七彩阳光np主',
+    topics: [
+      {
+        name: '拆家技巧',
+        items: [
+          { text: '基础拆法：水拆、不老刻印、珍珠拆等拆法' },
+          { text: '拆家位拆家思路：起多少经验、买什么工具与道具' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6, icon: '💎', title: '钻石位', presenter: '方十十',
+    topics: [
+      {
+        name: '钻石资源管理',
+        items: [
+          { text: '如何捡到足够的钻石' },
+          { text: '如何升级增益与附魔' },
+          { text: '地图分析（各钻石点位置与路线）' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 7, icon: '🎒', title: '全道具教学', presenter: '方十十',
+    isTools: true,
+    tools: [
+      { name: '金苹果与所有药水', icon: '🍎', skills: [] },
+      { name: '砂墙', icon: '🧱', skills: ['砂墙格挡', '砂墙拆'] },
+      {
+        name: '烈焰弹', icon: '🔥', skills: [
+          '烈焰弹大跳 →', '  · 正身大跳', '  · 反身大跳',
+          '三折叠', '闪电肘', '直升机', '冲天炮',
+          '窜天猴', '闪电虫', '跳弹技巧', '迫击炮'
+        ]
+      },
+      {
+        name: 'TNT', icon: '💥', skills: [
+          '跳跃TNT拆家 →', '  · 直接跳跃TNT', '  · 跳跃TNT不老刻印',
+          'TNT在虚空场景的用法', 'TNT特性讲解'
+        ]
+      },
+      { name: '蠹虫雪球', icon: '🪲', skills: ['蠹虫控距', '蠹虫桥战应用场景', '蠹虫虚空战应用场景'] },
+      { name: '水桶', icon: '🪣', skills: ['水桶的使用场景', '落地水', '水帘洞辅助拆家', '水防TNT'] },
+      { name: '海绵', icon: '🧽', skills: ['海绵的应用场景', '  · 守家防水桶'] },
+      { name: '紧急自救平台', icon: '🚨', skills: ['功能介绍与CD时间', '使用场景：中层虚空 / 极限虚空', '开启后如何衔接'] },
+      { name: '末影珍珠', icon: '🟣', skills: ['功能介绍', '珍珠抛法与技巧'] },
+      { name: '搭桥蛋', icon: '🥚', skills: ['功能介绍', '卡窗口滞空教学'] },
+      { name: '铁傀儡', icon: '🤖', skills: ['铁傀儡防隐身', '虚空小黑屋的铁傀儡使用'] },
+      { name: '防御塔', icon: '🗼', skills: ['使用场景：拆家', '使用场景：逃跑与恢复', '使用场景：虚空'] },
+      { name: '回城卷轴', icon: '📜', skills: ['虚空快速回家', '残局拉扯'] }
+    ]
+  },
+  {
+    id: 8, icon: '📋', title: '指令讲解', presenter: '方十十',
+    topics: [
+      {
+        name: '常用指令',
+        items: [
+          { text: '举报指令' },
+          { text: '组队指令' },
+          { text: '重进指令' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 9, icon: '💰', title: '资源控制与分配', presenter: '笑噱动画师看日落',
+    topics: [
+      {
+        name: '资源策略',
+        items: [
+          { text: '铁、金、钻石的优先级判断' },
+          { text: '资源分配节奏与时机' },
+          { text: '团队资源协作分配' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 10, icon: '🎯', title: '单排思路', presenter: '方十十',
+    topics: [
+      {
+        name: '单排策略',
+        items: [
+          { text: '单排开局发育节奏' },
+          { text: '单排拆家时机选择' },
+          { text: '单排战斗与逃生意识' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 11, icon: '🏁', title: '残局教程', presenter: '方十十',
+    topics: [
+      {
+        name: '残局策略',
+        items: [
+          { text: '残局道具优先级' },
+          { text: '残局拉扯与周旋技巧' },
+          { text: '残局守家与进攻决策' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 12, icon: '⚡', title: '三大战斗场景', presenter: '方十十 & Starry小徐',
+    isScenes: true,
+    scenes: [
+      {
+        cls: 'flat', name: '平地战', icon: '🏟️',
+        items: ['平地站位与走位', '近距离 PVP 技巧', '方块卡位应用']
+      },
+      {
+        cls: 'bridge', name: '桥战', icon: '🌉',
+        items: ['桥战道具使用', '方块在桥战中的灵活运用', '方块自救技巧', '桥战防坠落']
+      },
+      {
+        cls: 'void', name: '虚空战', icon: '🌌',
+        items: ['道具与技巧搭配', '自救与击坠判断', '控距与追击节奏']
+      }
+    ]
+  }
+];
+
+let currentPart = 1;
+
+// ── Build sidebar ──
+function buildSidebar() {
+  const nav = document.getElementById('sidebar');
+  nav.innerHTML = `<div class="sidebar-section-label">章节导航</div>`;
+  PARTS.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'nav-item' + (p.id === currentPart ? ' active' : '');
+    item.dataset.id = p.id;
+    item.innerHTML = `<span class="nav-num">P${String(p.id).padStart(2,'0')}</span><span class="nav-icon">${p.icon}</span><span>${p.title}</span>`;
+    item.onclick = () => { currentPart = p.id; buildSidebar(); renderMain(); };
+    nav.appendChild(item);
+  });
+}
+
+// ── Render main ──
+function renderMain() {
+  const main = document.getElementById('main');
+  const part = PARTS.find(p => p.id === currentPart);
+
+  const pct = Math.round((currentPart / PARTS.length) * 100);
+  let html = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="part-header">
+      <div class="part-num-badge">第${part.id}部分</div>
+      <div>
+        <div class="part-title">${part.icon} ${part.title}</div>
+        <div class="part-presenter">${part.presenter}</div>
+      </div>
+    </div>
+  `;
+
+  if (part.isTools) {
+    html += `<div class="topic-title">道具清单 · 点击展开详情</div>`;
+    html += `<div class="tool-grid">`;
+    part.tools.forEach((tool, i) => {
+      html += `<div class="tool-card" onclick="toggleTool(this)">
+        <div class="tool-card-name"><span class="tool-card-icon">${tool.icon}</span>${tool.name}</div>
+        <div class="tool-card-count">${tool.skills.length > 0 ? tool.skills.filter(s=>!s.startsWith('  ')).length + ' 个技巧' : '基础道具'}</div>
+        ${tool.skills.length > 0 ? `<div class="tool-card-skills" style="display:none">${tool.skills.map(s => `<span class="${s.startsWith('  ') ? 'sub-skill' : ''}">${s.replace(/^  ·\s*/, '')}</span>`).join('')}</div>` : ''}
+      </div>`;
+    });
+    html += `</div>`;
+  } else if (part.isScenes) {
+    html += `<div class="scene-grid">`;
+    part.scenes.forEach(sc => {
+      html += `<div class="scene-card ${sc.cls}">
+        <div class="scene-name">${sc.icon} ${sc.name}</div>
+        <div class="scene-items">${sc.items.map(i => `· ${i}`).join('<br>')}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  } else if (part.topics) {
+    part.topics.forEach(topic => {
+      html += `<div class="topic-block"><div class="topic-title">${topic.name}</div><ul class="item-list">`;
+      topic.items.forEach(item => {
+        if (item.children) {
+          html += `<li class="has-children">${item.text}<div class="sub-items">${item.children.map(c=>`<span>· ${c}</span>`).join('')}</div></li>`;
+        } else {
+          html += `<li>${item.text}</li>`;
+        }
+      });
+      html += `</ul></div>`;
+    });
+  }
+
+  main.innerHTML = html;
+}
+
+function toggleTool(card) {
+  const skills = card.querySelector('.tool-card-skills');
+  if (!skills) return;
+  const visible = skills.style.display !== 'none';
+  skills.style.display = visible ? 'none' : 'flex';
+  skills.style.flexDirection = 'column';
+  card.classList.toggle('expanded', !visible);
+}
+
+buildSidebar();
+renderMain();
+</script>
+</body>
+</html>
